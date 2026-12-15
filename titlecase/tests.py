@@ -39,6 +39,18 @@ TEST_DATA = (
         "34th 3rd 2nd"
     ),
     (
+        "AT&T",
+        "AT&T"
+    ),
+    (
+        "at&t merger",
+        "AT&T Merger"
+    ),
+    (
+        "r&d department",
+        "R&D Department"
+    ),
+    (
         "Q&A with steve jobs: 'that's what happens in technology'",
         "Q&A With Steve Jobs: 'That's What Happens in Technology'"
     ),

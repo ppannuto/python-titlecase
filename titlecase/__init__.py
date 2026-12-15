@@ -30,11 +30,13 @@ PUNCT = r"""!"“#$%&'‘()*+,\-–‒—―./:;?@[\\\]_`{|}~"""
 
 SMALL_WORDS = regex.compile(r'^(%s)$' % SMALL, regex.I)
 
-SMALL_FIRST = regex.compile(r'^([%s]*)(%s)\b' % (PUNCT, SMALL), regex.I)
+SMALL_FIRST = regex.compile(r'^([%s]*)(%s)(?![\w&])' % (PUNCT, SMALL), regex.I)
 SMALL_LAST = regex.compile(r'\b(%s)[%s]?$' % (SMALL, PUNCT), regex.I)
 SUBPHRASE = regex.compile(r'([:.;?!\-–‒—―][ ])(%s)' % SMALL)
 MAC_MC = regex.compile(r"^([Mm]c|MC)(\w.+)")
 MR_MRS_MS_DR = regex.compile(r"^((m((rs?)|s))|Dr)$", regex.I)
+# Initialisms joined by an ampersand, e.g. AT&T, R&D, Q&A
+AMPERSAND_INITIALISM = regex.compile(r"^([A-Za-z]{1,2})&([A-Za-z]{1,2})((?:'[sS])?)([.,;:!?]*)$")
 
 if REGEX_AVAILABLE:
     INLINE_PERIOD = regex.compile(r'[\p{Letter}][.][\p{Letter}]', regex.I)
@@ -72,7 +74,7 @@ def set_small_word_list(small=SMALL):
     global SMALL_LAST
     global SUBPHRASE
     SMALL_WORDS = regex.compile(r'^(%s)$' % small, regex.I)
-    SMALL_FIRST = regex.compile(r'^([%s]*)(%s)\b' % (PUNCT, small), regex.I)
+    SMALL_FIRST = regex.compile(r'^([%s]*)(%s)(?![\w&])' % (PUNCT, small), regex.I)
     SMALL_LAST = regex.compile(r'\b(%s)[%s]?$' % (small, PUNCT), regex.I)
     SUBPHRASE = regex.compile(r'([:.;?!][ ])(%s)' % small)
 
@@ -121,6 +123,16 @@ def titlecase(text, callback=None, small_first_last=True, preserve_blank_lines=F
                 if UC_INITIALS.match(word):
                     tc_line.append(word)
                     continue
+
+            match = AMPERSAND_INITIALISM.match(word)
+            if match and (len(match.group(1)) == 1 or len(match.group(2)) == 1):
+                tc_line.append("%s&%s%s%s" % (
+                    match.group(1).upper(),
+                    match.group(2).upper(),
+                    match.group(3).lower(),
+                    match.group(4),
+                ))
+                continue
 
             if APOS_SECOND.match(word):
                 if len(word[0]) == 1 and word[0] not in 'aeiouAEIOU':
