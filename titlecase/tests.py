@@ -311,6 +311,55 @@ TEST_DATA = (
         "a mix of\tdifferent\u200aspace\u2006characters",
         "A Mix of\tDifferent\u200aSpace\u2006Characters",
     ),
+    # https://github.com/ppannuto/python-titlecase/issues/96
+    (
+        "charles de gaulle",
+        "Charles de Gaulle",
+    ),
+    (
+        "ludwig van beethoven",
+        "Ludwig van Beethoven",
+    ),
+    (
+        "werner von braun",
+        "Werner von Braun",
+    ),
+    (
+        "jean le blanc",
+        "Jean le Blanc",
+    ),
+    (
+        "marie du pont",
+        "Marie du Pont",
+    ),
+    (
+        "CHARLES DE GAULLE AND WERNER VON BRAUN",
+        "Charles de Gaulle and Werner von Braun",
+    ),
+    (
+        "Charles De Gaulle",
+        "Charles de Gaulle",
+    ),
+    (
+        "de gaulle",
+        "De Gaulle",
+    ),
+    (
+        "the van",
+        "The Van",
+    ),
+    (
+        "he read “de gaulle”",
+        "He Read “De Gaulle”",
+    ),
+    (
+        "biography: de gaulle and france",
+        "Biography: De Gaulle and France",
+    ),
+    (
+        "the devon coast",
+        "The Devon Coast",
+    ),
 )
 
 

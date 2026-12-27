@@ -25,7 +25,7 @@ else:
 __all__ = ['titlecase']
 __version__ = '2.4.1'
 
-SMALL = r'a|an|and|as|at|but|by|en|for|if|in|of|on|or|the|to|v\.?|via|vs\.?'
+SMALL = r'a|an|and|as|at|but|by|de|du|en|for|if|in|le|of|on|or|the|to|v\.?|van|via|von|vs\.?'
 PUNCT = r"""!"“#$%&'‘()*+,\-–‒—―./:;?@[\\\]_`{|}~"""
 
 SMALL_WORDS = regex.compile(r'^(%s)$' % SMALL, regex.I)
